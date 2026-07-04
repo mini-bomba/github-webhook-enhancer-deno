@@ -15,7 +15,7 @@ export default async function handleDeleteEvent(ctx: RequestCtx): Promise<Respon
     return errorResponse(e);
   }
 
-  if (event.ref.startsWith("refs/heads/gh-readonly-queue/")) {
+  if (event.ref.startsWith("gh-readonly-queue/")) {
     // silence the merge queue
     return emptyResponse(204);
   }

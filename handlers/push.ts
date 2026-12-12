@@ -84,7 +84,7 @@ export default async function handlePush(ctx: RequestCtx): Promise<Response> {
           },
           title: `[${event.repository.full_name}] ${event.created ? `New branch ${name} created${event.forced ? " via force-push" : ""}` : `Branch ${name} ${event.forced ? "force-updated" : "updated"}`}`,
           url: event.compare,
-          description: `**${event.before === "0000000000000000000000000000000000000000" || event.before === event.after ? "No new commits pushed" : "Bramch was rolled back without pushing new commits"}, new branch HEAD commit:**\n${formatCommit(event.head_commit)}`,
+          description: `**${event.before === "0000000000000000000000000000000000000000" || event.before === event.after ? "No new commits pushed" : "Branch was rolled back without pushing new commits"}, new branch HEAD commit:**\n${formatCommit(event.head_commit)}`,
           fields: renderChecks(checks_entry),
           color: event.forced ? 0xe89b00 : 0x7289da,
         }

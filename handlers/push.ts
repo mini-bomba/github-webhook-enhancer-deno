@@ -19,6 +19,7 @@ const REF_STRIP_REGEX = /^refs\/(tags|heads)\//;
 const CHECKS_ENTRY_EXPIRY = 30 * 60 * 1000;
 
 interface Check {
+  id: number;
   name: string;
   url: string;
   status: CheckRun["conclusion"];
@@ -117,13 +118,14 @@ function renderChecks(checks: PendingChecks): object[] {
   if (checks.checks.size === 0) {
     return [];
   }
-  const check_segments = checks.checks
-    .values()
-    .toArray()
-    .sort((a, b) => a.name.localeCompare(b.name))
-    .map(
-      (check) => `[\`${checkIcon(check.status)} ${check.name}\`](${check.url})`,
-    );
+  const check_segments = Object.entries(Object.groupBy(checks.checks.values(), ({name}) => name))
+    .sort(([a, _va], [b, _vb]) => a.localeCompare(b))
+    .map(([_, checks]) => {
+      // sort by id (assuming lower id = earlier check)
+      checks!.sort((a, b) => a.id - b.id);
+      const last_check = checks!.at(-1)!;
+      return `[\`${checks!.map(c => checkIcon(c.status)).join("")} ${last_check.name}\`](${last_check.url})`;
+    });
   let current_char_count = 0;
   const check_fields: string[][] = [[]];
   for (const segment of check_segments) {

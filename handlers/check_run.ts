@@ -19,6 +19,7 @@ export default async function handleCheckRun(ctx: RequestCtx): Promise<Response>
 
   const checks = checksForKey(`${ctx.channel_id}+${ctx.thread_id}+${event.check_run.head_sha}+${event.check_run.check_suite.head_branch}`);
   checks.checks.set(event.check_run.id, {
+    id: event.check_run.id,
     name: event.check_run.name,
     url: event.check_run.details_url,
     status: event.check_run.conclusion,
